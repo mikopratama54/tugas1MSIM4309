@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SITTA - Informasi Stok</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body class="text-gray-800 bg-gray-50">
+    <div
+      id="custom-alert"
+      class="fixed top-5 left-1/2 transform -translate-x-1/2 text-white px-6 py-3 rounded shadow-lg hidden z-50 flex items-center space-x-2 transition-all"
+    >
+      <i class="fas fa-info-circle"></i><span id="custom-alert-msg">Pesan</span>
+    </div>
+
+    <div class="min-h-screen flex flex-col md:flex-row">
+      <aside
+        class="w-full md:w-64 ut-blue text-white shadow-lg md:min-h-screen"
+      >
+        <div class="p-6 text-center border-b border-blue-800">
+          <h2 class="text-2xl font-bold text-ut-yellow">SITTA UT</h2>
+          <p class="text-xs mt-1" id="user-info-display">Memuat...</p>
+        </div>
+        <nav class="p-4 space-y-2">
+          <a
+            href="dashboard.html"
+            class="w-full flex items-center space-x-3 px-4 py-3 rounded-lg hover:bg-blue-800 transition"
+          >
+            <i class="fas fa-home w-5"></i> <span>Dashboard</span>
+          </a>
+          <a
+            href="stok.html"
+            class="w-full flex items-center space-x-3 px-4 py-3 bg-blue-800 border-l-4 border-yellow-400 rounded-lg transition"
+          >
+            <i class="fas fa-book w-5"></i> <span>Informasi Bahan Ajar</span>
+          </a>
+          <a
+            href="tracking.html"
+            class="w-full flex items-center space-x-3 px-4 py-3 rounded-lg hover:bg-blue-800 transition"
+          >
+            <i class="fas fa-truck w-5"></i> <span>Tracking Pengiriman</span>
+          </a>
+
+          <button
+            onclick="handleLogout()"
+            class="w-full flex items-center space-x-3 px-4 py-3 rounded-lg hover:bg-red-600 transition text-red-300 hover:text-white mt-8"
+          >
+            <i class="fas fa-sign-out-alt w-5"></i> <span>Keluar</span>
+          </button>
+        </nav>
+      </aside>
+
+      <main class="flex-1 overflow-y-auto">
+        <header
+          class="bg-white shadow-sm p-4 flex justify-between items-center"
+        >
+          <h1 class="text-xl font-bold text-gray-800">Informasi Bahan Ajar</h1>
+          <div class="flex items-center space-x-2">
+            <div
+              class="w-8 h-8 rounded-full ut-yellow text-ut-blue flex items-center justify-center font-bold"
+            >
+              <i class="fas fa-user"></i>
+            </div>
+            <span id="header-username" class="font-medium hidden md:block"
+              >User</span
+            >
+          </div>
+        </header>
+
+        <div class="p-6 page-enter">
+          <div class="flex justify-between items-center mb-6">
+            <h2 class="text-2xl font-bold text-gray-800">
+              Peragaan Data Bahan Ajar
+            </h2>
+            <button
+              onclick="openModal('modal-tambah-stok')"
+              class="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 text-sm font-medium"
+            >
+              <i class="fas fa-plus mr-1"></i> Tambah Data
+            </button>
+          </div>
+          <div
+            id="stok-container"
+            class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
+          ></div>
+        </div>
+      </main>
+    </div>
+
+    <div
+      id="modal-tambah-stok"
+      class="fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center z-50"
+    >
+      <div
+        class="bg-white p-6 rounded-lg w-full max-w-md m-4 max-h-screen overflow-y-auto page-enter"
+      >
+        <h3 class="text-xl font-bold mb-4 border-b pb-2">
+          Tambah Bahan Ajar Baru
+        </h3>
+
+        <form id="form-tambah-stok" onsubmit="handleTambahStok(event)">
+          <div class="grid grid-cols-2 gap-4 mb-3">
+            <div>
+              <label class="text-xs text-gray-500 font-bold uppercase"
+                >Kode Lokasi</label
+              >
+              <input
+                type="text"
+                id="new-lokasi"
+                required
+                class="w-full border p-2 rounded text-sm uppercase"
+                placeholder="Contoh: 0JKT01"
+              />
+            </div>
+            <div>
+              <label class="text-xs text-gray-500 font-bold uppercase"
+                >Kode Barang</label
+              >
+              <input
+                type="text"
+                id="new-kode"
+                required
+                class="w-full border p-2 rounded text-sm uppercase"
+                placeholder="Contoh: ASIP4301"
+              />
+            </div>
+          </div>
+
+          <div class="mb-3">
+            <label class="text-xs text-gray-500 font-bold uppercase"
+              >Nama Barang / Matkul</label
+            >
+            <input
+              type="text"
+              id="new-nama"
+              required
+              class="w-full border p-2 rounded text-sm"
+              placeholder="Nama Mata Kuliah"
+            />
+          </div>
+
+          <div class="mb-3">
+            <label class="text-xs text-gray-500 font-bold uppercase"
+              >Sampul (Opsional)</label
+            >
+            <input
+              type="file"
+              id="new-cover"
+              accept="image/*"
+              class="w-full border p-2 rounded text-sm bg-gray-50 cursor-pointer"
+            />
+          </div>
+
+          <div class="grid grid-cols-3 gap-4 mb-4">
+            <div>
+              <label class="text-xs text-gray-500 font-bold uppercase"
+                >Jenis</label
+              >
+              <select id="new-jenis" class="w-full border p-2 rounded text-sm">
+                <option value="BMP">BMP</option>
+                <option value="Non-BMP">Non-BMP</option>
+              </select>
+            </div>
+            <div>
+              <label class="text-xs text-gray-500 font-bold uppercase"
+                >Edisi</label
+              >
+              <input
+                type="number"
+                id="new-edisi"
+                required
+                class="w-full border p-2 rounded text-sm"
+              />
+            </div>
+            <div>
+              <label class="text-xs text-gray-500 font-bold uppercase"
+                >Stok</label
+              >
+              <input
+                type="number"
+                id="new-stok"
+                required
+                class="w-full border p-2 rounded text-sm"
+              />
+            </div>
+          </div>
+
+          <div class="flex justify-end space-x-2 mt-6">
+            <button
+              type="button"
+              onclick="closeModal('modal-tambah-stok')"
+              class="px-4 py-2 text-gray-600 bg-gray-200 hover:bg-gray-300 rounded font-medium"
+            >
+              Batal
+            </button>
+            <button
+              type="submit"
+              class="px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700 font-medium shadow-md"
+            >
+              Simpan Data
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <script src="js/data.js"></script>
+    <script src="js/script.js"></script>
+  </body>
+</html>

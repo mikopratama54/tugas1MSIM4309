@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SITTA - Dashboard</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body class="text-gray-800 bg-gray-50">
+    <div class="min-h-screen flex flex-col md:flex-row">
+      <aside
+        class="w-full md:w-64 ut-blue text-white shadow-lg md:min-h-screen"
+      >
+        <div class="p-6 text-center border-b border-blue-800">
+          <h2 class="text-2xl font-bold text-ut-yellow">SITTA UT</h2>
+          <p class="text-xs mt-1" id="user-info-display">Memuat...</p>
+        </div>
+        <nav class="p-4 space-y-2">
+          <a
+            href="dashboard.html"
+            class="w-full flex items-center space-x-3 px-4 py-3 bg-blue-800 border-l-4 border-yellow-400 rounded-lg hover:bg-blue-700 transition"
+          >
+            <i class="fas fa-home w-5"></i> <span>Dashboard</span>
+          </a>
+          <a
+            href="stok.html"
+            class="w-full flex items-center space-x-3 px-4 py-3 rounded-lg hover:bg-blue-800 transition"
+          >
+            <i class="fas fa-book w-5"></i>
+            <span class="text-left">Informasi Bahan Ajar</span>
+          </a>
+          <a
+            href="tracking.html"
+            class="w-full flex items-center space-x-3 px-4 py-3 rounded-lg hover:bg-blue-800 transition"
+          >
+            <i class="fas fa-truck w-5"></i>
+            <span class="text-left">Tracking Pengiriman</span>
+          </a>
+
+          <div>
+            <button
+              onclick="toggleDropdown('laporan-menu')"
+              class="w-full flex items-center justify-between px-4 py-3 rounded-lg hover:bg-blue-800 transition"
+            >
+              <div class="flex items-center space-x-3">
+                <i class="fas fa-file-alt w-5"></i> <span>Laporan</span>
+              </div>
+              <i
+                class="fas fa-chevron-down text-xs transition-transform duration-200"
+                id="icon-laporan-menu"
+              ></i>
+            </button>
+            <div
+              id="laporan-menu"
+              class="hidden flex-col space-y-1 bg-blue-900 rounded-lg mt-1 py-2 px-4 border-l-2 border-yellow-400"
+            >
+              <a
+                href="tracking.html"
+                class="text-left text-sm py-2 hover:text-yellow-400 transition block w-full"
+                ><i class="fas fa-circle text-[8px] mr-2"></i>Monitoring DO</a
+              >
+              <a
+                href="stok.html"
+                class="text-left text-sm py-2 hover:text-yellow-400 transition block w-full"
+                ><i class="fas fa-circle text-[8px] mr-2"></i>Rekap Bahan
+                Ajar</a
+              >
+            </div>
+          </div>
+
+          <a
+            href="#"
+            onclick="alert('Histori Belum Tersedia')"
+            class="w-full flex items-center space-x-3 px-4 py-3 rounded-lg hover:bg-blue-800 transition"
+          >
+            <i class="fas fa-history w-5"></i>
+            <span class="text-left">Histori Transaksi</span>
+          </a>
+
+          <button
+            onclick="handleLogout()"
+            class="w-full flex items-center space-x-3 px-4 py-3 rounded-lg hover:bg-red-600 transition text-red-300 hover:text-white mt-8"
+          >
+            <i class="fas fa-sign-out-alt w-5"></i> <span>Keluar</span>
+          </button>
+        </nav>
+      </aside>
+
+      <main class="flex-1 overflow-y-auto">
+        <header
+          class="bg-white shadow-sm p-4 flex justify-between items-center"
+        >
+          <h1 class="text-xl font-bold text-gray-800">Dashboard Utama</h1>
+          <div class="flex items-center space-x-2">
+            <div
+              class="w-8 h-8 rounded-full ut-yellow text-ut-blue flex items-center justify-center font-bold"
+            >
+              <i class="fas fa-user"></i>
+            </div>
+            <span id="header-username" class="font-medium hidden md:block"
+              >User</span
+            >
+          </div>
+        </header>
+
+        <div class="p-6">
+          <div
+            class="bg-white rounded-xl shadow-sm p-6 mb-6 border-l-4 border-yellow-400 page-enter"
+          >
+            <h2 class="text-2xl font-bold text-gray-800">
+              Selamat <span id="greeting-time"></span>,
+              <span id="greeting-name"></span>!
+            </h2>
+            <p class="text-gray-600 mt-2">
+              Selamat datang di Aplikasi SITTA. Pilih menu untuk memulai
+              aktivitas Anda hari ini.
+            </p>
+          </div>
+
+          <div
+            class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 page-enter"
+            style="animation-delay: 0.1s"
+          >
+            <a
+              href="stok.html"
+              class="bg-white p-6 rounded-xl shadow-sm hover:shadow-md transition border border-gray-100 flex items-center space-x-4"
+            >
+              <div class="p-4 rounded-full bg-blue-100 text-blue-600 text-2xl">
+                <i class="fas fa-boxes"></i>
+              </div>
+              <div>
+                <h3 class="font-bold text-lg">Rekap Bahan Ajar</h3>
+                <p class="text-sm text-gray-500">Lihat & Kelola Stok</p>
+              </div>
+            </a>
+            <a
+              href="tracking.html"
+              class="bg-white p-6 rounded-xl shadow-sm hover:shadow-md transition border border-gray-100 flex items-center space-x-4"
+            >
+              <div
+                class="p-4 rounded-full bg-yellow-100 text-yellow-600 text-2xl"
+              >
+                <i class="fas fa-search-location"></i>
+              </div>
+              <div>
+                <h3 class="font-bold text-lg">Monitoring Progress</h3>
+                <p class="text-sm text-gray-500">Lacak Pengiriman DO</p>
+              </div>
+            </a>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <script src="js/data.js"></script>
+    <script src="js/script.js"></script>
+  </body>
+</html>

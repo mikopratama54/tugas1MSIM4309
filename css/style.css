@@ -1,0 +1,64 @@
+body {
+  font-family: "Poppins", sans-serif;
+  background-color: #f3f4f6;
+}
+.ut-blue {
+  background-color: #2b93a5;
+}
+.ut-yellow {
+  background-color: #ffcc00;
+}
+.text-ut-blue {
+  color: #003366;
+}
+.text-ut-yellow {
+  color: #ffcc00;
+}
+
+/* Animasi Transisi Halaman */
+.page-enter {
+  animation: fadeIn 0.3s ease-in-out forwards;
+}
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Timeline CSS untuk Tracking */
+.timeline-container {
+  position: relative;
+  padding-left: 30px;
+}
+.timeline-item {
+  position: relative;
+  padding-bottom: 1.5rem;
+}
+.timeline-item::before {
+  content: "";
+  position: absolute;
+  left: -24px;
+  top: 0;
+  height: 100%;
+  width: 2px;
+  background-color: #e5e7eb;
+}
+.timeline-item:last-child::before {
+  display: none;
+}
+.timeline-icon {
+  position: absolute;
+  left: -31px;
+  top: 0;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background-color: #ffcc00;
+  border: 3px solid #fff;
+  box-shadow: 0 0 0 2px #003366;
+}
